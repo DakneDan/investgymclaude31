@@ -173,6 +173,16 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .status-err{background:rgba(239,68,68,.12);border:.5px solid rgba(239,68,68,.3);color:#fca5a5;padding:8px 12px;border-radius:var(--rs);font-size:12px;margin-top:8px}
 .status-loading{background:rgba(59,130,246,.1);border:.5px solid rgba(59,130,246,.25);color:#93c5fd;padding:8px 12px;border-radius:var(--rs);font-size:12px;margin-top:8px}
 
+/* ASSET RETURN ROWS (year result panel) */
+.ar-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--bdr)}
+.ar-row:last-child{border-bottom:none}
+.ar-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.ar-name{font-size:12px;color:var(--tx2);flex:0 0 152px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar-bar-wrap{flex:1;height:8px;background:var(--surf2);border-radius:4px;overflow:hidden;position:relative}
+.ar-bar{position:absolute;top:0;height:100%;border-radius:4px;transition:width .5s}
+.ar-val{font-size:13px;font-weight:600;font-family:'JetBrains Mono',monospace;min-width:64px;text-align:right;flex-shrink:0}
+.ar-arrow{font-size:10px;margin-left:2px}
+
 .sep{height:.5px;background:var(--bdr);margin:.875rem 0}
 .hidden{display:none!important}
 </style>
@@ -191,7 +201,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 <div id="setup-panel">
   <div class="card" style="border-color:rgba(239,68,68,.2)">
     <div class="ctitle">ℹ️ O této verzi</div>
-    <p style="font-size:13px;color:var(--tx2);line-height:1.7">Simulace používá <strong style="color:var(--tx)">reálná historická data</strong> aktiv za roky 1996–2025. Roky 1–3 jsou vaše volná alokace pro <strong style="color:#10b981">Cíl 1</strong>. Od roku 4 do roku 30 investujete na <strong style="color:#93c5fd">Cíl 2</strong>. Každé kolo = 1 skutečný rok. Zažijete dot-com krach (2000–2002), finanční krizi (2008), COVID (2020) i inflační šok (2022).</p>
+    <p style="font-size:13px;color:var(--tx2);line-height:1.7">Roky 1–10 jsou vaše volná alokace pro <strong style="color:#10b981">Cíl 1</strong> (10letý horizont). Od roku 11 do roku 30 investujete už pouze na <strong style="color:#93c5fd">Cíl 2</strong>. Každé kolo = 1 skutečný rok.</p>
   </div>
 
   <div class="card">
@@ -212,11 +222,11 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 
   <div class="g2">
     <div class="card">
-      <div class="ctitle">🎯 Cíl 1 — 3 roky <span class="badge bg1">Kola 1–3</span></div>
-      <p style="font-size:12px;color:var(--tx2);margin-bottom:8px">Pojmenujte svůj 3letý sen:</p>
-      <input type="text" id="g1name" class="tinp" placeholder="Např. Dovolená v Japonsku…" style="margin-bottom:10px">
+      <div class="ctitle">🎯 Cíl 1 — 10 let <span class="badge bg1">Kola 1–10</span></div>
+      <p style="font-size:12px;color:var(--tx2);margin-bottom:8px">Pojmenujte svůj 10letý sen:</p>
+      <input type="text" id="g1name" class="tinp" placeholder="Např. Vlastní byt…" style="margin-bottom:10px">
       <div class="frow"><label>Cílová částka (Kč)</label>
-        <div class="frow-in"><input type="range" id="s-g1t" min="0" max="500000" step="1000" value="0"><input type="number" id="n-g1t" class="ninp" min="0" step="1000" placeholder="0"></div></div>
+        <div class="frow-in"><input type="range" id="s-g1t" min="0" max="2000000" step="5000" value="0"><input type="number" id="n-g1t" class="ninp" min="0" step="5000" placeholder="0"></div></div>
       <div class="frow"><label>Podíl kapitálu pro C1 (%)</label>
         <div class="frow-in"><input type="range" id="s-g1s" min="0" max="100" step="5" value="0"><input type="number" id="n-g1s" class="ninp" min="0" max="100" step="5" placeholder="0"></div></div>
       <p style="font-size:11px;color:var(--tx3);margin-top:2px">Cíl 2 dostane zbývajících <span id="g2rem">100</span> %.</p>
@@ -255,8 +265,8 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   <div class="tl-wrap">
     <div class="tl-top"><span class="tl-lbl">Rok</span><div class="tl-segs" id="tlsegs"></div></div>
     <div class="tl-legend">
-      <div class="tl-leg-item"><div class="tl-dot" style="background:var(--green)"></div><span>Cíl 1 (1–3)</span></div>
-      <div class="tl-leg-item"><div class="tl-dot" style="background:var(--blue)"></div><span>Cíl 2 (4–30)</span></div>
+      <div class="tl-leg-item"><div class="tl-dot" style="background:var(--green)"></div><span>Cíl 1 (1–10)</span></div>
+      <div class="tl-leg-item"><div class="tl-dot" style="background:var(--blue)"></div><span>Cíl 2 (11–30)</span></div>
       <div class="tl-leg-item"><div class="tl-dot" style="background:var(--red)"></div><span>Krize</span></div>
     </div>
   </div>
@@ -278,7 +288,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     </div>
     <div class="goalg" id="goalcards"></div>
     <div class="brow">
-      <button class="btn btnp" id="adv-btn" onclick="openRealloc()">▶ Nastavit rok a pokračovat</button>
+      <button class="btn btnp" id="adv-btn" onclick="openRealloc()">▶ Nastavit alokaci a spustit rok</button>
       <button class="btn" onclick="resetGame()">↩ Reset</button>
     </div>
   </div>
@@ -294,7 +304,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 
   <div id="tab-ch" class="hidden">
     <div class="card" style="margin-bottom:.875rem">
-      <div class="ctitle">Vývoj Cíle 1 (roky 1–3)</div>
+      <div class="ctitle">Vývoj Cíle 1 (roky 1–10)</div>
       <div class="cwrap"><canvas id="cg1"></canvas></div>
       <div class="cleg"><span><span class="ldot" style="background:#10b981"></span>Hodnota</span><span><span class="ldot" style="background:rgba(255,255,255,.2)"></span>Cíl</span></div>
     </div>
@@ -358,6 +368,30 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 
 </div>
 
+<!-- ══════════ VÝSLEDKY ROKU (zobrazí se po každém kole) ══════════ -->
+<div class="rov" id="yrov" style="z-index:85">
+  <div class="rmod" style="max-width:640px">
+    <div class="drag-handle"></div>
+    <div id="yr-head" style="margin-bottom:1rem"></div>
+
+    <!-- Asset returns grid -->
+    <div style="margin-bottom:1rem">
+      <div class="ctitle" style="margin-bottom:.6rem">📊 Výnosy aktiv v tomto roce</div>
+      <div id="yr-assets"></div>
+    </div>
+
+    <!-- Portfolio summary -->
+    <div class="g2" style="margin-bottom:1rem" id="yr-portfolio"></div>
+
+    <!-- Note if crisis year -->
+    <div id="yr-note" style="display:none;background:rgba(239,68,68,.1);border:.5px solid rgba(239,68,68,.3);border-radius:var(--rs);padding:9px 12px;font-size:12px;color:#fca5a5;margin-bottom:1rem"></div>
+
+    <div class="brow" style="margin-top:.5rem">
+      <button class="btn btnp" onclick="closeYearResult()" style="flex:1">▶ Nastavit alokaci pro příští rok</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════ REALLOC MODAL ══════════ -->
 <div class="rov" id="rov">
   <div class="rmod">
@@ -372,7 +406,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     <div class="mbanner" style="margin-bottom:.875rem"><span>Roční příspěvek:</span><strong id="rannual">0 Kč</strong></div>
 
     <div class="split-block" id="split-block">
-      <div class="split-title">📊 Rozdělení úspor mezi cíle (jen roky 1–3)</div>
+      <div class="split-title">📊 Rozdělení úspor mezi cíle (jen roky 1–10)</div>
       <div class="frow" style="margin-bottom:6px">
         <label>Podíl pro Cíl 1 (%)</label>
         <div class="frow-in"><input type="range" id="rs-spl" min="0" max="100" step="5" value="0"><input type="number" id="rn-spl" class="ninp" min="0" max="100" step="5" placeholder="0"></div>
@@ -616,12 +650,12 @@ function startGame(){
 // REALLOC MODAL
 // ══════════════════════════════════════════════════════════════════
 function openRealloc(){
-  const rn=G.round+1, isEarly=G.round<3;
+  const rn=G.round+1, isEarly=G.round<10;
   const rd=ROUNDS[G.round];
   document.getElementById('rmod-title').textContent=`Nastavení před rokem ${rn} (${rd.yr})`;
   document.getElementById('rmod-sub').textContent=isEarly
-    ?`Rok ${rn} z 30 — Upravte alokaci, měsíční úložku a rozdělení úspor. C1 končí po roce 3.`
-    :`Rok ${rn} z 30 — Veškeré úspory nyní plynou na Cíl 2. Upravte alokaci dle situace.`;
+    ?`Rok ${rn} z 30 — Upravte alokaci, měsíční úložku a rozdělení úspor. C1 končí po roce 10.`
+    :`Rok ${rn} z 30 — Cíl 1 ukončen. Veškeré úspory nyní plynou na Cíl 2. Upravte alokaci dle situace.`;
 
   ASSETS.forEach(a=>{ra1[a.id]=G.a1[a.id]||0;ra2[a.id]=G.a2[a.id]||0;});
 
@@ -674,7 +708,7 @@ function wireSplitInputs(ann){
 }
 
 function confirmRealloc(){
-  const isEarly=G.round<3;
+  const isEarly=G.round<10;
   if(isEarly&&ta(ra1)!==100){document.getElementById('rw1').style.display='block';return;}
   if(ta(ra2)!==100){document.getElementById('rw2').style.display='block';return;}
   if(isEarly) G.a1={...ra1};
@@ -695,7 +729,7 @@ function advanceRound(){
   if(G.round>=30){showResults();return;}
   const rd=ROUNDS[G.round];
   G.cumInfl*=(1+G.inf/100);
-  const isEarly=G.round<3;
+  const isEarly=G.round<10;
   const c1c=isEarly?G.contrib*G.savSplit:0;
   const c2c=isEarly?G.contrib*(1-G.savSplit):G.contrib;
 
@@ -722,23 +756,105 @@ function advanceRound(){
   if(isEarly&&c1c>0) G.xf1.push({t:tEnd,v:-c1c});
   if(c2c>0) G.xf2.push({t:tEnd,v:-c2c});
 
-  if(G.round===3&&!G.g1done){
+  // Uzavření Cíle 1 po 10 letech
+  if(G.round===10&&!G.g1done){
     G.g1done=true; G.g1fv=G.g1v;
-    G.xf1.push({t:3,v:G.g1fv});
-    G.g2v+=G.g1v;
-    G.xf2.push({t:3,v:-G.g1fv});
+    G.xf1.push({t:10,v:G.g1fv});   // terminální hodnota C1
+    G.g2v+=G.g1v;                    // zůstatek C1 přeteče do C2
+    G.xf2.push({t:10,v:-G.g1fv});   // reinvestice jako odtok do C2
   }
 
   G.history.push({
     rnd:G.round, lbl:rd.l, yr:rd.yr,
-    g1v:G.g1done&&G.round>=3?G.g1fv:G.g1v,
+    g1v:G.g1done&&G.round>=10?G.g1fv:G.g1v,
     g2v:G.g2v, g1r, g2r,
     ret:{...rd.r}, crisis:rd.crisis||false, note:rd.note||'',
     realG2:G.g2v/G.cumInfl, totalInv:G.totalInv,
   });
 
   if(G.round>=30){showResults();return;}
+
+  // Po každém kole ukázat výsledky roku — PŘED otevřením reallocu
+  showYearResult(rd, g1r, g2r);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// YEAR RESULT PANEL — zobrazí výnosy aktiv po každém kole
+// ══════════════════════════════════════════════════════════════════
+function showYearResult(rd, g1r, g2r){
+  const h=G.history[G.history.length-1];
+  const isCrisis=rd.crisis||false;
+
+  // Hlavička
+  const headEl=document.getElementById('yr-head');
+  headEl.innerHTML=`
+    <div style="font-size:17px;font-weight:700;color:var(--tx);margin-bottom:3px">
+      ${rd.l} — výsledky roku ${rd.yr}
+      ${isCrisis?'<span class="crisis-badge" style="font-size:12px;padding:3px 10px">⚠ KRIZOVÝ ROK</span>':''}
+    </div>
+    <div style="font-size:12px;color:var(--tx2)">Kolo ${G.round} z 30 dokončeno${G.g1done&&G.round===10?' — Cíl 1 právě ukončen!':''}</div>`;
+
+  // Asset returns
+  const maxAbs=Math.max(...ASSETS.map(a=>Math.abs(rd.r[a.id]||0)),1);
+  const assetsEl=document.getElementById('yr-assets');
+  assetsEl.innerHTML=ASSETS.map(a=>{
+    const rv=rd.r[a.id]||0;
+    const col=rv>5?'#10b981':rv>0?'#6ee7b7':rv>-5?'#f59e0b':'#ef4444';
+    const barW=(Math.abs(rv)/maxAbs*100).toFixed(1);
+    const barLeft=rv>=0?'left:0':'right:0;left:auto';
+    const barColor=rv>=0?'#10b981':'#ef4444';
+    return `<div class="ar-row">
+      <span class="ar-dot" style="background:${a.color}"></span>
+      <span class="ar-name">${a.lbl}</span>
+      <div class="ar-bar-wrap"><div class="ar-bar" style="width:${barW}%;background:${barColor};${barLeft}"></div></div>
+      <span class="ar-val" style="color:${col}">${rv>=0?'+':''}${rv.toFixed(1)} %<span class="ar-arrow">${rv>0?'▲':'▼'}</span></span>
+    </div>`;
+  }).join('');
+
+  // Portfolio summary
+  const g1p=G.g1t>0?(h.g1v/G.g1t*100).toFixed(0):0;
+  const g2p=G.g2t>0?(h.g2v/G.g2t*100).toFixed(0):0;
+  const portEl=document.getElementById('yr-portfolio');
+  portEl.innerHTML=`
+    <div class="metric">
+      <div class="mlabel">🎯 ${G.g1name}</div>
+      <div class="mval ${g1r>=0?'gr':'rd'}" style="font-size:16px">${fn(h.g1v)}</div>
+      <div style="font-size:11px;color:var(--tx3);margin-top:3px">Výnos: ${fp(g1r)} · ${g1p} % z cíle${G.g1done&&G.round===10?' — ✓ Ukončeno':''}</div>
+    </div>
+    <div class="metric">
+      <div class="mlabel">📈 ${G.g2name}</div>
+      <div class="mval ${g2r>=0?'gr':'rd'}" style="font-size:16px">${fn(h.g2v)}</div>
+      <div style="font-size:11px;color:var(--tx3);margin-top:3px">Výnos: ${fp(g2r)} · ${g2p} % z cíle</div>
+    </div>`;
+
+  // Crisis note
+  const noteEl=document.getElementById('yr-note');
+  if(isCrisis&&rd.note){
+    noteEl.style.display='block';
+    noteEl.textContent=`⚠ ${rd.note}`;
+  } else {
+    noteEl.style.display='none';
+  }
+
+  // Tlačítko — pokud je poslední kolo, text se mění
+  const btn=document.querySelector('#yrov .btnp');
+  if(btn){
+    if(G.round===30) btn.textContent='🏁 Zobrazit výsledky';
+    else btn.textContent='▶ Nastavit alokaci pro příští rok';
+  }
+
+  document.getElementById('yrov').classList.add('open');
+}
+
+function closeYearResult(){
+  document.getElementById('yrov').classList.remove('open');
+  if(G.round>=30){
+    showResults();
+    return;
+  }
   renderRound();
+  // Po roce 30 by se neotvíral realloc
+  openRealloc();
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -748,7 +864,7 @@ function renderRound(){
   buildTL(); buildRoundCard();
   renderStats(); renderGoals();
   renderHistTable(); updateCharts();
-  document.getElementById('adv-btn').textContent=G.round===29?'🏁 Dokončit simulaci':'▶ Nastavit rok a pokračovat';
+  document.getElementById('adv-btn').textContent=G.round===29?'🏁 Nastavit alokaci a dokončit':'▶ Nastavit alokaci a spustit rok';
 }
 
 function buildTL(){
@@ -759,7 +875,7 @@ function buildTL(){
     const rd=ROUNDS[i];
     if(i<G.round){
       if(rd.crisis) sg.classList.add('crisis');
-      else if(i<3) sg.classList.add('g1d');
+      else if(i<10) sg.classList.add('g1d');
       else sg.classList.add('done');
     } else if(i===G.round){
       sg.classList.add('active');
@@ -779,8 +895,8 @@ function buildRoundCard(){
   const note=rd.note?`<div class="round-desc" style="margin-top:3px">${rd.note}</div>`:'';
   el.innerHTML=`<div class="round-title">${rd.l} — Kolo ${G.round+1} z 30 ${crisis}</div>${note}
     <div style="font-size:11px;color:var(--tx3);margin-top:4px">
-      ${G.round<3?'<span class="badge bg1" style="margin-right:5px">Cíl 1 aktivní</span>':''}
-      <span class="badge bgd">Cíl 2 ${G.round>=3?'aktivní':'připravuje se'}</span>
+      ${G.round<10?'<span class="badge bg1" style="margin-right:5px">Cíl 1 aktivní</span>':''}
+      <span class="badge bgd">Cíl 2 ${G.round>=10?'aktivní':'připravuje se'}</span>
     </div>`;
 }
 
@@ -806,7 +922,7 @@ function renderGoals(){
   const c2=g2p>=100?'#10b981':g2p>=70?'#f59e0b':'#ef4444';
   document.getElementById('goalcards').innerHTML=`
     <div class="gcard">
-      <div class="gctitle"><span class="badge bg1">C1 · 3 roky</span></div>
+      <div class="gctitle"><span class="badge bg1">C1 · 10 let</span></div>
       <div class="gdream">Váš sen:</div>
       <div class="gname">${G.g1name}</div>
       <div class="gval" style="color:${c1}">${fn(G.g1v)}</div>
@@ -859,8 +975,8 @@ function updateCharts(){
   const inv=G.history.map(h=>Math.round(h.totalInv));
   const tg2=G.history.map(()=>Math.round(G.g2t));
 
-  // Cíl 1 — jen roky 1–3
-  const l1=lbs.slice(0,Math.min(G.history.length,3));
+  // Cíl 1 — jen roky 1–10
+  const l1=lbs.slice(0,Math.min(G.history.length,10));
   if(CH.cg1) CH.cg1.destroy();
   CH.cg1=new Chart(document.getElementById('cg1'),{type:'line',
     data:{labels:l1,datasets:[
@@ -951,7 +1067,7 @@ function showResults(){
     <div class="ri"><span class="rl">Celkem investováno</span><span class="rv">${fkc(ti)}</span></div>
     <div class="ri"><span class="rl">Finální hodnota</span><span class="rv" style="color:#93c5fd">${fkc(ft)}</span></div>
     <div class="ri"><span class="rl">Čistý výnos</span><span class="rv" style="color:${gn>=0?'#10b981':'#ef4444'}">${gn>=0?'+':''}${fkc(gn)}</span></div>
-    <div class="ri"><span class="rl">XIRR Cíl 1</span><span class="rv" style="color:${x1!==null&&x1>=0?'#10b981':'#ef4444'}">${fpp(x1)}</span></div>
+    <div class="ri"><span class="rl">XIRR Cíl 1 (10 let)</span><span class="rv" style="color:${x1!==null&&x1>=0?'#10b981':'#ef4444'}">${fpp(x1)}</span></div>
     <div class="ri"><span class="rl">XIRR Cíl 2 (30 let)</span><span class="rv" style="color:${x2!==null&&x2>=0?'#10b981':'#ef4444'}">${fpp(x2)}</span></div>
     <div class="ri"><span class="rl">Reálná finální hodnota</span><span class="rv">${fkc(rf)}</span></div>
     <div class="ri"><span class="rl">Ztráta inflací (30 let)</span><span class="rv" style="color:#f59e0b">−${fkc(il)}</span></div>`;
@@ -984,6 +1100,7 @@ function resetGame(){
   Object.values(CH).forEach(c=>{try{c.destroy();}catch(e){}});
   CH={};
   document.getElementById('rov').classList.remove('open');
+  document.getElementById('yrov').classList.remove('open');
   document.getElementById('setup-panel').classList.remove('hidden');
   document.getElementById('game-panel').classList.add('hidden');
   document.getElementById('results-panel').classList.add('hidden');
@@ -1087,7 +1204,7 @@ function downloadTXT(){
     `  Počáteční kapitál:    ${d.capital.toLocaleString('cs-CZ')} Kč`,
     `  Roční inflace:        ${d.inflation} %`,
     `  Celkem investováno:   ${d.totalInvested.toLocaleString('cs-CZ')} Kč`,'',
-    sep,`  CÍL 1 — "${d.g1name}"  (3 roky, 1996–1998)`,sep,
+    sep,`  CÍL 1 — "${d.g1name}"  (10 let, 1996–2005)`,sep,
     `  Cílová částka:        ${d.g1target.toLocaleString('cs-CZ')} Kč`,
     `  Dosažená hodnota:     ${d.g1value.toLocaleString('cs-CZ')} Kč`,
     `  Splněno:              ${d.g1pct} %   ${d.g1ok?'✓ SPLNĚNO':'✗ NESPLNĚNO'}`,
